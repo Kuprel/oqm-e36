@@ -117,14 +117,15 @@ sources:
       - "Reinhard F. Werner"
     id: "doi:10.1103/PhysRevA.65.032314"
     type: "paper"
-    location: "Phys. Rev. A 65, 032314 (2002)"
-    relationship: "background"
+    location: "Phys. Rev. A 65, 032314 (2002), Proposition 8"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
       Introduces the logarithmic negativity log₂ ‖ρ^Γ‖₁, which the Lean definition logNegativity
       follows. The pure-state formula E_LN = 2 log₂ ‖M‖₁, which Brambilla and Perinotti cite from
       this paper (Proposition 8), is proved again in E36/Pure.lean (logNegativity_pureState) and
-      stated as the theorem pureLN of version 2.
+      stated as the theorem pureLN of version 2, which Comparator checks. Recorded as
+      independently-proves: the Lean proof is this package's own and does not follow the paper's.
   - title: "E36: Resource independence of the log-negativity entangling capacity of unitaries"
     contributors:
       - name: "Jean-Philippe Bruneton"

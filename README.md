@@ -605,7 +605,8 @@ proofs or this documentation.
   capacities are his Eqs. (1), (2), (4) and (5), and the stabilized dual bound of version 2 is his
   Theorem 1, Eq. (14), for the logarithmic negativity.
 * The logarithmic negativity is due to G. Vidal and R. F. Werner, "Computable measure of
-  entanglement", Phys. Rev. A 65, 032314 (2002).
+  entanglement", Phys. Rev. A 65, 032314 (2002). Their pure-state formula (Proposition 8) is proved
+  again here, independently, as `pureLN`.
 * The problem statement follows entry E36 of the catalogue Open Problems in Quantum Mechanics for
   AI Agents (J.-P. Bruneton and contributors, https://openquantumproblems.com/, CC BY 4.0); the
   Lean definitions transcribe it.
