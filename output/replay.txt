@@ -1,0 +1,128 @@
+# Clean-room check of this repository's Lean sources (version 2) with Lean 4.37.1 against Mathlib
+# v4.37.1 (commit 58f6e1ab), 25 December 2026, run after the last change to the .lean files. It
+# used the campaign's clean-room script, not lean/build.sh. The script copied the .lean files of
+# lean/ to a new directory and then
+#   1. searched them for forbidden words (sorry, admit, native_decide, axiom, opaque,
+#      implemented_by, extern, unsafe, macro, elab and others), ignoring the lines of
+#      Challenge.lean that contain `sorry`: the only hits are four docstring lines, two in
+#      E36/Defs.lean and their copies in Challenge.lean, that quote the paper's word "admit"
+#      ("Both capacities ... admit pure product optimizers");
+#   2. compiled every module, after the modules it imports, by plain
+#      `lean -j1 -DautoImplicit=false -DwarningAsError=true`; Challenge.lean was compiled without
+#      -DwarningAsError and had to print no warning other than its 29 `sorry`s;
+#   3. printed the axioms of the 29 compared theorems from a file that imports Solution;
+#   4. replayed every module in Lean's kernel with leanchecker 4.37.1.
+# The script's report follows (without its line naming the build directory), then every message
+# that Lean and leanchecker printed. Times are wall-clock seconds, including waits for a free slot
+# on a shared machine. The checked sources are byte-identical to the .lean files of this version.
+== forbidden constructs (Challenge.lean is expected to contain sorry)
+Challenge.lean:229:supremum is attained ("Both capacities ... admit pure product optimizers"), so neither equality
+Challenge.lean:377:/-- **Theorem 2, attainment** (p. 3): "Both capacities and the diamond norm admit pure product
+E36/Defs.lean:223:supremum is attained ("Both capacities ... admit pure product optimizers"), so neither equality
+E36/Defs.lean:371:/-- **Theorem 2, attainment** (p. 3): "Both capacities and the diamond norm admit pure product
+== strict build of 21 modules, 5270 lines
+ok   Challenge (18 s)
+ok   E36/Defs (20 s)
+ok   E36/DefsMore (11 s)
+ok   E36/TraceNormAux (15 s)
+ok   E36/TraceNorm (26 s)
+ok   E36/Pure (19 s)
+ok   E36/Crossed (14 s)
+ok   E36/Main (16 s)
+ok   E36/MoreAnalysis (15 s)
+ok   E36/MoreLemma1 (9 s)
+ok   E36/MoreKappa (11 s)
+ok   E36/MoreBridge (31 s)
+ok   E36/MoreCapacity (14 s)
+ok   E36/MoreDiamond (20 s)
+ok   E36/MoreCor (23 s)
+ok   E36/MoreBall (25 s)
+ok   E36/MoreSDPAux (18 s)
+ok   E36/MoreSplit (15 s)
+ok   E36/MoreSDP (11 s)
+ok   E36/MainMore (7 s)
+ok   Solution (7 s)
+== axioms (through Solution)
+'E36.resourceIndependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.atomicNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.unitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.pureLN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.kappaMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.kappaBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.capacityValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.qExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.splitReference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.diamondIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.campbellTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.fixedAncillas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.pureFixedAncillas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.pureResourceIndependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.sdpCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.rankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.kappaMultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.additivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.kappaSubmultiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.subadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.localUnitaryInvariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.localIsometryInvariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.basisIndependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.transposeConvention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.traceNormCFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+== kernel replay (leanchecker 4.37.1)
+replayed E36.DefsMore (15 s)
+replayed E36.Crossed (26 s)
+replayed E36.Main (17 s)
+replayed E36.MainMore (16 s)
+replayed E36.MoreAnalysis (15 s)
+replayed E36.MoreBall (24 s)
+replayed E36.MoreBridge (36 s)
+replayed E36.MoreCor (13 s)
+replayed E36.MoreCapacity (42 s)
+replayed E36.MoreDiamond (13 s)
+replayed E36.Defs (114 s)
+replayed E36.MoreLemma1 (14 s)
+replayed E36.MoreSDPAux (13 s)
+replayed E36.MoreSDP (16 s)
+replayed E36.MoreSplit (12 s)
+replayed E36.TraceNormAux (13 s)
+replayed E36.Pure (13 s)
+replayed Challenge (13 s)
+replayed E36.TraceNorm (14 s)
+replayed Solution (12 s)
+replayed E36.MoreKappa (86 s)
+PASS
+== messages printed by Lean and leanchecker (the logs of the other 20 modules and of all 21
+== replays are empty)
+Challenge.lean:652:8: warning: declaration uses `sorry`
+Challenge.lean:662:8: warning: declaration uses `sorry`
+Challenge.lean:667:8: warning: declaration uses `sorry`
+Challenge.lean:671:8: warning: declaration uses `sorry`
+Challenge.lean:675:8: warning: declaration uses `sorry`
+Challenge.lean:680:8: warning: declaration uses `sorry`
+Challenge.lean:684:8: warning: declaration uses `sorry`
+Challenge.lean:688:8: warning: declaration uses `sorry`
+Challenge.lean:692:8: warning: declaration uses `sorry`
+Challenge.lean:697:8: warning: declaration uses `sorry`
+Challenge.lean:701:8: warning: declaration uses `sorry`
+Challenge.lean:705:8: warning: declaration uses `sorry`
+Challenge.lean:710:8: warning: declaration uses `sorry`
+Challenge.lean:715:8: warning: declaration uses `sorry`
+Challenge.lean:719:8: warning: declaration uses `sorry`
+Challenge.lean:724:8: warning: declaration uses `sorry`
+Challenge.lean:729:8: warning: declaration uses `sorry`
+Challenge.lean:733:8: warning: declaration uses `sorry`
+Challenge.lean:738:8: warning: declaration uses `sorry`
+Challenge.lean:742:8: warning: declaration uses `sorry`
+Challenge.lean:746:8: warning: declaration uses `sorry`
+Challenge.lean:750:8: warning: declaration uses `sorry`
+Challenge.lean:754:8: warning: declaration uses `sorry`
+Challenge.lean:758:8: warning: declaration uses `sorry`
+Challenge.lean:762:8: warning: declaration uses `sorry`
+Challenge.lean:766:8: warning: declaration uses `sorry`
+Challenge.lean:770:8: warning: declaration uses `sorry`
+Challenge.lean:774:8: warning: declaration uses `sorry`
+Challenge.lean:778:8: warning: declaration uses `sorry`

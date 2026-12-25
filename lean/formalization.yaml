@@ -20,9 +20,23 @@ project:
     and a regrouping of indices across a crossed cut turns multiplication by K under the partial
     transpose into the action of the gate, with larger ancillas, on the coefficient matrix of a
     vector; adjoints take the place of the paper's second, complex-conjugated copy of the gate.
-    The paper's formula 2 log₂ κ₁(U) for the common value, its attainment on a pure product input
-    and its diamond-norm identity are not formalized. The theorem says nothing about fixed ancilla
-    dimensions or general channels.
+    Version 2 adds 28 theorems that state and prove the other results of their paper: Lemma 1 (the
+    induced nuclear norm of the action of an operator on coefficient matrices is attained on a
+    product vector), the atomic representation of the nuclear norm and its unit ball, and the
+    pure-state formula E_LN = 2 log₂ ‖M_ψ‖₁; the stabilized distortion κ₁(U) as a maximum attained
+    with ancillas of the local dimensions (Appendix B), with 1 ≤ κ₁(U) ≤ min(dA, dB) for unitaries;
+    the common value 2 log₂ κ₁(U) of the two capacities, both suprema attained on a pure product
+    input with dA' = dA and dB' = dB; Theorem 1, ‖Q_{U,V}‖◇ = κ₁(U) κ₁(V) for all linear operators
+    U and V with Q_{U,V}(Z) = Γ_B(U Γ_B(Z) V†), with its maximizers, and the diamond-norm identity
+    ‖Γ_B ∘ Ad_U ∘ Γ_B‖◇ = κ₁(U)²; Eqs. (Qextension) and (rankone) and the splitting of the reference
+    system; the tightness of Campbell's stabilized dual bound; the semidefinite program of
+    Appendix C; the corollaries of the Discussion (the bound by the operator Schmidt rank,
+    multiplicativity and submultiplicativity of κ₁, additivity and subadditivity of the capacities,
+    resource independence at fixed ancilla dimensions at least the local ones, and pure-state
+    resource independence at all fixed ancilla dimensions); and five bridges between the
+    definitions and the physics (local unitaries, local isometries, independence of the local
+    bases, the transpose convention, and ‖M‖₁ = Re Tr √(M†M) with Mathlib's square root). All 29
+    theorems are compared by Comparator.
   authors:
     - "Brett Kuprel"
   license: "Apache-2.0"
@@ -46,27 +60,28 @@ sources:
       - "Paolo Perinotti"
     id: "arXiv:2612.17726v1"
     type: "paper"
-    location: "https://arxiv.org/abs/2612.17726v1 (version 1, 10 December 2026), Theorems 1 and 2"
+    location: "https://arxiv.org/abs/2612.17726v1 (version 1, 10 December 2026), Lemma 1, Theorems 1 and 2, the Discussion and Appendices A to C"
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      The claimed solution, not peer reviewed. The Lean theorem is the first equality of Theorem 2,
-      E(U) = E_Sep(U) for every finite-dimensional bipartite unitary, with the paper's definitions
-      of the two capacities. The relationship is formalizes rather than independently-proves,
-      because the Lean proof follows the paper's two steps (reduction to product vectors through
-      the Schmidt decomposition, then the crossed regrouping of indices); and rather than adapts,
-      because the formalized statement is the paper's own equality, neither changed nor extended.
-      The route is simplified: only multiplication by K on the left is moved across the crossed
-      cut, and multiplication by K† on the right follows by taking adjoints, instead of the
-      paper's second, complex-conjugated copy of the gate; any bound on product inputs takes the
-      place of the stabilized distortion κ₁(U); finiteness of the suprema comes from the sum of
-      the moduli of the entries of U instead of κ₁(U) ≤ min(dA, dB). The inequality
-      ‖(KρK†)^Γ‖₁ ≤ κ² ‖ρ^Γ‖₁ is proved for every matrix ρ and every nonnegative bound κ on product inputs;
-      with κ = κ₁(U) it is the case V = U of the inequality in the proof of Theorem 1. Not
-      formalized: the value 2 log₂ κ₁(U) of the capacities, their attainment on a pure product
-      input with dA' = dA and dB' = dB, the diamond-norm identity, the factorization of Theorem 1,
-      the ancilla compression, the semidefinite program and the corollaries. The steps of the
-      paper's own proof that the formalization replaces were not checked in Lean.
+      The claimed solution, not peer reviewed. The theorem of version 1 is the first equality of
+      Theorem 2, E(U) = E_Sep(U) for every finite-dimensional bipartite unitary, with the paper's
+      definitions of the two capacities. The 28 theorems of version 2 are the paper's other
+      results, listed under status.scope, stated with the paper's definitions of κ₁(U), Q_{U,V},
+      the diamond norm (Eq. (stmap)) and the semidefinite program of Appendix C. The relationship
+      is formalizes rather than independently-proves, because the Lean proofs follow the paper's
+      steps (reduction to product vectors through the Schmidt decomposition, the crossed
+      regrouping of indices, the compression of the ancillas, the rank-one lower bound); and
+      rather than adapts, because the formalized statements are the paper's own, neither changed
+      nor extended beyond making the attainment and boundedness of suprema explicit. The route is
+      simplified in one place: only multiplication by K on the left is moved across the crossed
+      cut, and multiplication by L† on the right follows by taking adjoints, instead of the
+      paper's second, complex-conjugated copy of the gate; this gives the upper bound of
+      Theorem 1, and the identities of the paper's crossed vectorization (Eqs. (dket) to (cross)
+      and (crossbound)), which are internal to its proof, do not appear. The proof of the
+      equality of version 1 also uses any bound on product inputs in place of κ₁(U), and the sum
+      of the moduli of the entries of U for finiteness. The steps of the paper's own proofs that
+      the formalization replaces were not checked in Lean.
   - title: "Optimal entangling capacity of dynamical processes"
     authors:
       - "Earl T. Campbell"
@@ -89,9 +104,13 @@ sources:
       unitaries (the abstract says all two-qudit unitaries), and his conclusion calls settling it
       an especially interesting open problem. The Lean definitions are Eqs. (1), (2), (4) and (5)
       with Λ(ρ) = KρK†, and the Lean theorem is that conjecture for all positive local dimensions
-      dA, dB. The paper was read (arXiv v2) while the documents were revised, after the Lean files
-      were final. Recorded as background, not formalizes, because this source poses the question
-      and does not prove the recorded result; none of its proofs is used.
+      dA, dB. The paper was read (arXiv v2) while the documents of version 1 were revised, after
+      its Lean files were final. In version 2, the definition campbellDualBound follows his
+      Theorem 1, Eq. (14), for the logarithmic negativity, as its docstring says, because
+      Brambilla and Perinotti name his stabilized dual bound without defining it; the theorem
+      campbellTight states that the bound is tight for unitaries, which is their claim. Recorded
+      as background, not formalizes, because this source poses the question and does not prove
+      the recorded results; none of its proofs is used.
   - title: "Computable measure of entanglement"
     authors:
       - "Guifré Vidal"
@@ -104,7 +123,8 @@ sources:
     note: >-
       Introduces the logarithmic negativity log₂ ‖ρ^Γ‖₁, which the Lean definition logNegativity
       follows. The pure-state formula E_LN = 2 log₂ ‖M‖₁, which Brambilla and Perinotti cite from
-      this paper (Proposition 8), is proved again in E36/Pure.lean (logNegativity_pureState).
+      this paper (Proposition 8), is proved again in E36/Pure.lean (logNegativity_pureState) and
+      stated as the theorem pureLN of version 2.
   - title: "E36: Resource independence of the log-negativity entangling capacity of unitaries"
     contributors:
       - name: "Jean-Philippe Bruneton"
@@ -144,19 +164,28 @@ related_formalizations:
 
 status:
   scope: >-
-    The compared theorem is E36.resourceIndependence : E36.ResourceIndependence, stated in
-    Challenge.lean and proved in E36/Main.lean. For all natural numbers dA > 0 and dB > 0 and every
-    U in Matrix.unitaryGroup (Fin dA × Fin dB) ℂ it states that the set separableValues U of the
-    numbers E_LN(KσK†), over separable states σ on (Fin dA × Fin a') × (Fin dB × Fin b') for all
-    a', b' : ℕ, and the set assistedGains U of the net gains E_LN(KρK†) − E_LN(ρ), over all density
-    operators ρ on the same spaces, are both nonempty and bounded above, and that their suprema
-    assistedCapacity U and capacity U are equal. Not formalized: the value 2 log₂ κ₁(U) of the
-    capacities, their attainment on a pure product input with dA' = dA and dB' = dB, and the
-    diamond-norm identity of Theorem 2 of Brambilla and Perinotti; the factorization of their
-    Theorem 1; the semidefinite program; and the corollaries (the bound by the operator Schmidt
-    rank, additivity and subadditivity). The theorem concerns unitaries only and the suprema over
-    all finite ancilla dimensions together; it says nothing about general channels or about fixed
-    ancilla dimensions.
+    Comparator checks 29 theorems, stated in Challenge.lean. Version 1:
+    E36.resourceIndependence : E36.ResourceIndependence, proved in E36/Main.lean. For all natural
+    numbers dA > 0 and dB > 0 and every U in Matrix.unitaryGroup (Fin dA × Fin dB) ℂ it states that
+    the set separableValues U of the numbers E_LN(KσK†), over separable states σ on
+    (Fin dA × Fin a') × (Fin dB × Fin b') for all a', b' : ℕ, and the set assistedGains U of the
+    net gains E_LN(KρK†) − E_LN(ρ), over all density operators ρ on the same spaces, are both
+    nonempty and bounded above, and that their suprema assistedCapacity U and capacity U are
+    equal. Version 2: 28 theorems, proved in E36/MainMore.lean, each stating a proposition defined
+    at the end of E36/Defs.lean: lemma1 (Lemma 1), atomicNorm (Eq. (atomic)), unitBall (the unit
+    ball of the atomic norm), pureLN (Eq. (pureLN)), kappaMaximum (Eq. (kappa) and Appendix B),
+    kappaBounds (1 ≤ κ₁(U) ≤ min(dA, dB)), capacityValue (Theorem 2, Eq. (main): both capacities
+    attained and equal to 2 log₂ κ₁(U)), qExtension (Eq. (Qextension)), splitReference (the split
+    reference after Eq. (stmap)), rankOne (Eq. (rankone)), factorization (Theorem 1, with its
+    maximizers), diamondIdentity (Theorem 2, Eq. (diamond)), attainment (the pure product
+    optimizers of Theorem 2), campbellTight (the tightness of Campbell's stabilized dual bound),
+    fixedAncillas, pureFixedAncillas and pureResourceIndependence (the Discussion's statements on
+    fixed ancilla dimensions), sdpCharacterization (Appendix C, Eq. (sdp)), rankBound
+    (Eq. (rankbound)), kappaMultiplicative, additivity (Eq. (add)), kappaSubmultiplicative,
+    subadditivity, and the bridges localUnitaryInvariance, localIsometryInvariance,
+    basisIndependence, transposeConvention and traceNormCFC. The results about gates concern
+    unitaries, or arbitrary linear operators where the paper allows them, and not general
+    channels.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -164,10 +193,15 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   gaps: >-
-    Everything listed as not formalized under scope. The trace norm of the partial transpose does
-    not depend on the choice of local bases, so the standard-basis definitions lose no generality;
-    this standard fact is not proved here, and the proof does not need it. No human expert has
-    reviewed the statement or the proof.
+    The identities of the paper's crossed vectorization (Eqs. (dket) to (cross) and (crossbound))
+    are internal to its proof of Theorem 1; the Lean proofs replace them and do not state them.
+    Mixed-state resource independence at fixed ancilla dimensions below dA or dB is outside the
+    paper's results (the paper says that its argument does not establish it);
+    pureResourceIndependence gives the pure-state version at all fixed dimensions. The definition
+    campbellDualBound was reviewed against the authors' own description of the bound and against
+    Theorem 1, Eq. (14), and Eqs. (4), (5) and (10) of Campbell's paper (arXiv:1007.1445v2), read
+    for this check and quoted to the reviewer. No human expert has reviewed
+    the statements or the proofs.
 
 automation:
   methods:
@@ -209,10 +243,45 @@ automation:
         coordinating session gave each agent written rules: no sorry, no added axioms, no
         native_decide or other trusted-code shortcuts, never weaken a statement, and never change
         the fixed statement file.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Version 2, on 25 December 2026, under the direction of Brett Kuprel. Claude Code agents
+        running claude-opus-5-5 stated the other results of Brambilla and Perinotti (the
+        propositions now at the end of E36/Defs.lean, first written in E36/DefsMore.lean) and
+        proved them in new
+        modules (E36/MoreAnalysis.lean, MoreLemma1.lean, MoreKappa.lean, MoreCapacity.lean,
+        MoreDiamond.lean, MoreSDPAux.lean, MoreSDP.lean, MoreCor.lean, MoreBridge.lean,
+        MoreBall.lean, MoreSplit.lean and MainMore.lean), without changing any definition or
+        statement of version 1. A separate agent session (claude-opus-5-5) reviewed the new
+        statements against the paper's source and the catalogue entry, with compiled sanity checks,
+        in two rounds; after the first, which found one minor difference (an uncertified corner
+        case of Additivity), the statements of CapacityValue and Additivity were strengthened with
+        IsGreatest clauses and five statements were added (UnitBall, LocalIsometryInvariance,
+        SplitReference, CampbellTight, PureResourceIndependence), and the second round found every
+        statement faithful. A packaging agent session (claude-opus-5-5) moved the new definitions,
+        unchanged, to the end of E36/Defs.lean in the order of Challenge.lean, so that both files
+        give the auxiliary proofs inside them the same names; compared the fully elaborated
+        definitions in both environments with pp.all; added the theorems to Challenge.lean,
+        Solution.lean and comparator.json; corrected the docstrings and the README where the new
+        results had made them false; extended lean/build.sh; ran a clean-room build with a
+        leanchecker replay of every module (output/); and updated this metadata. The agents
+        compiled only through wrapper scripts around the Lean binary.
+      cost:
+        wall_time: "not tracked; file times show roughly two hours on 25 December 2026, from the start of the new statements (about 05:45) to the end of the second review round (about 07:30), followed by the packaging"
+        spend_usd: "not tracked"
+        hardware: "a local Linux workstation for the Lean builds; the models ran on Anthropic's servers"
+      prompting_notes: >-
+        The agents were given the paper's source as data, the catalogue entry, the fixed statement
+        files of version 1, and the campaign's rules: no sorry, no added axioms, no native_decide
+        or other trusted-code shortcuts, never weaken a statement, and never change a fixed
+        statement file.
   spend_usd: "not tracked"
   notes: >-
     AI assistance was material: Claude, in two versions (claude-opus-5-6 and claude-opus-5-5, with
-    the roles given under tool_setup), wrote the statement, every proof and every document. Brett
+    the roles given under tool_setup), wrote the statements, every proof and every document. Brett
     Kuprel directed the work and is the human author and maintainer. The mathematics is credited to
     Brambilla and Perinotti and the question to Campbell. The trace-norm modules E36/TraceNorm.lean
     and E36/TraceNormAux.lean were written in the same campaign for OQM problem E32 and are shared,
@@ -230,51 +299,74 @@ fidelity:
     projectors; all density operators in the assisted supremum; and ancillas Fin a', Fin b' for
     every a', b' : ℕ. Local dimensions must be positive, and ancillas of dimension 0 contribute
     nothing. The capacities are real suprema (sSup), and the theorem also asserts that both sets
-    are nonempty and bounded above, so that both suprema are least upper bounds. Scope: only the
-    equality of the two capacities (see status.scope). Proof: the route is simplified, as
-    described in the note of the first source. The diamond norm, the stabilized distortion κ₁(U)
-    and the ancilla compression of the paper do not appear.
+    are nonempty and bounded above, so that both suprema are least upper bounds. The definitions
+    of version 2 follow the paper: the induced nuclear norm ‖L_K‖₁ as a supremum of quotients
+    over nonzero coefficient matrices, κ₁(U) as the supremum over all finite ancilla dimensions
+    (for every operator U), Q_{U,V} and Γ_B ∘ Ad_U ∘ Γ_B as linear maps, the diamond norm as the
+    supremum over m ≥ 1 of the induced trace norm of Φ ⊗ id_m, the semidefinite program of
+    Appendix C with the positive semidefinite order, and the operator Schmidt rank as a least
+    number of product terms; every supremum in a statement is certified by an IsGreatest or
+    BddAbove clause or by an equality of sets, with two exceptions explained in the README
+    (caveat 5). Campbell's stabilized dual bound, which the paper does not define, follows
+    Campbell's Theorem 1, Eq. (14), for the logarithmic negativity. Proofs: the route is
+    simplified, as described in the note of the first source.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Code agent sessions (Anthropic) running claude-opus-5-6, which reviewed the statement and audited the proof, separate from the sessions that wrote them"
     - "A Claude Code agent session (Anthropic) running claude-opus-5-5, which checked the port to Lean 4.37.1, separate from the sessions that did the port and wrote the documents"
+    - "A Claude Code agent session (Anthropic) running claude-opus-5-5, which reviewed the statements of version 2 in two rounds, separate from the sessions that wrote them"
   notes: >-
-    No human expert has reviewed the statement or the proofs. Before the proof was written, a
-    separate Claude Code session (claude-opus-5-6) compared the Lean statement with the catalogue
-    entry and the paper and found it faithful, noting that it covers the equality of the capacities
-    and not the rest of Theorem 2. After the proof, another separate session (claude-opus-5-6)
-    audited the Lean 4.33.0 version: a clean strict build, the axiom check, a leanchecker replay of
-    every package module, and a comparison of each definition with the entry and the paper. In
-    scratch files outside this repository, which are not published and so cannot be checked from
-    it, that audit also proved that both capacities are 0 for the identity, 2 log₂ d for the swap
-    of two d-level systems and log₂ d for the controlled shift Σₖ |k⟩⟨k| ⊗ Xᵏ on two d-level
-    systems (1 for CNOT; this is not the generalized controlled-NOT U_d of Campbell's Section VIII,
-    whose capacity is 1), and that for CNOT a Bell-state input gives the net gain −1, which no
-    separable input gives. It also proved there that traceNorm M equals the real part of the trace
-    of Mathlib's CFC.sqrt (Mᴴ * M); Mathlib v4.37.1 has no trace norm of its own. The port to Lean 4.37.1 changed no
-    statement; it was checked by strict builds, the axiom check and a comparison of Lean's
-    structural hashes of the type and value of every package constant reached from the statement
-    of the theorem, computed once with Challenge imported and once with Solution imported. A
-    separate session (claude-opus-5-5) then checked the ported package: a strict build of every
-    module from a fresh copy of the sources, the axiom check, a leanchecker replay of all eight
-    modules (Challenge and Solution included) with Lean 4.37.1, and a comparison of the full
-    elaborated types and values of the 15 package constants reached from the theorem, printed once
-    with Challenge imported and once with Solution imported, which agree up to the names of
-    hygienic binders. All passed. A reviewing agent session later ran lean/build.sh on a
-    byte-identical copy of the Lean files, and it passed. lake build and lake comparator had not
-    been run when this commit was made; Palomar's mechanical verification runs Comparator on it.
-    The documents were then revised by an agent session (claude-opus-5-5), which changed no .lean
-    file and compared the definitions with Campbell's paper (arXiv:1007.1445v2, Eqs. (1), (2), (4)
-    and (5)), finding them in agreement.
+    No human expert has reviewed the statements or the proofs. Version 1: before the proof was
+    written, a separate Claude Code session (claude-opus-5-6) compared the Lean statement with the
+    catalogue entry and the paper and found it faithful, noting that it covers the equality of the
+    capacities and not the rest of Theorem 2. After the proof, another separate session
+    (claude-opus-5-6) audited the Lean 4.33.0 version: a clean strict build, the axiom check, a
+    leanchecker replay of every package module, and a comparison of each definition with the entry
+    and the paper. In scratch files outside this repository, which are not published and so cannot
+    be checked from it, that audit also proved that both capacities are 0 for the identity, 2 log₂ d
+    for the swap of two d-level systems and log₂ d for the controlled shift Σₖ |k⟩⟨k| ⊗ Xᵏ on two
+    d-level systems (1 for CNOT; this is not the generalized controlled-NOT U_d of Campbell's
+    Section VIII, whose capacity is 1), and that for CNOT a Bell-state input gives the net gain −1,
+    which no separable input gives. It also proved there that traceNorm M equals the real part of
+    the trace of Mathlib's CFC.sqrt (Mᴴ * M); Mathlib v4.37.1 has no trace norm of its own. Version
+    2 proves this in the repository (traceNormCFC). The port to Lean 4.37.1 changed no statement; it
+    was checked by strict builds, the axiom check and a comparison of Lean's structural hashes of
+    the type and value of every package constant reached from the statement of the theorem, computed
+    once with Challenge imported and once with Solution imported. A separate session
+    (claude-opus-5-5) then checked the ported package: a strict build of every module from a fresh
+    copy of the sources, the axiom check, a leanchecker replay of all eight modules (Challenge and
+    Solution included) with Lean 4.37.1, and a comparison of the full elaborated types and values of
+    the 15 package constants reached from the theorem, printed once with Challenge imported and once
+    with Solution imported, which agree up to the names of hygienic binders. All passed. A reviewing
+    agent session later ran lean/build.sh on a byte-identical copy of the Lean files, and it passed.
+    lake build and lake comparator had not been run when version 1 was committed; Palomar's
+    mechanical verification runs Comparator on it. The documents were then revised by an agent
+    session (claude-opus-5-5), which changed no .lean file and compared the definitions with
+    Campbell's paper (arXiv:1007.1445v2, Eqs. (1), (2), (4) and (5)), finding them in agreement.
+    Version 2: a separate agent session (claude-opus-5-5) compared every new definition and
+    statement with the paper's source and the catalogue entry, with machine checks (the axioms of
+    every theorem; sanity lemmas proved without sorry, for example that tensorId is Φ ⊗ id_R and
+    that choi is the Choi matrix), in two rounds. The first round found the statements faithful
+    except an uncertified corner case of Additivity; after the changes listed under automation, the
+    second round found every statement faithful. Campbell's paper (arXiv:1007.1445v2) was read for
+    that round and its Theorem 1, Eq. (14), and Eqs. (4), (5) and (10) were quoted to the reviewer,
+    which checked the definition of campbellDualBound against them and against a sentence of the
+    authors commented out of the paper's source. The packaging agent then
+    checked that the 73 definitions of E36/Defs.lean print identically with pp.all from Challenge
+    and from E36.Defs, auxiliary proof names included (as do all 90 constants of the namespace E36
+    that the two modules define), and ran a clean-room build of all 21 modules with warnings as
+    errors, the axiom check of the 29 compared theorems and a leanchecker replay of every module
+    (output/replay.txt). lake build, lake comparator and lean/build.sh were not run on version 2.
 
 alignment:
   namespace: "E36"
   statements:
     - source: >-
         Campbell's conjecture of resource independence (OQM E36): E^D_LN(U) = E_LN(U) for every
-        bipartite unitary U of every positive finite dimension; the first equality of Theorem 2 of Brambilla
+        bipartite unitary U of every positive finite dimension; the first equality of Theorem 2 of
+        Brambilla
         and Perinotti
       lean: "E36.resourceIndependence"
       module: "E36.Main"
@@ -282,7 +374,209 @@ alignment:
       note: >-
         The Lean statement also asserts that both sets of values are nonempty and bounded above. The
         rest of Theorem 2 (the value 2 log₂ κ₁(U), attainment on a pure product input, the
-        diamond-norm identity) is not formalized.
+        diamond-norm identity) is stated and proved in version 2: capacityValue, attainment and
+        diamondIdentity.
+    - source: >-
+        Lemma 1: for any linear K on X ⊗ Y, ‖L_K‖₁ = max over unit product vectors a ⊗ b of
+        ‖M_{K(a⊗b)}‖_{S₁}
+      lean: "E36.lemma1"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Both maxima (over nonzero coefficient matrices and over unit product vectors) are stated as
+        attained, for X = ℂ^m, Y = ℂ^n with m, n > 0.
+    - source: >-
+        Eq. (atomic): ‖M_ψ‖_{S₁} = min Σ_j |c_j| over decompositions ψ = Σ_j c_j a_j ⊗ b_j with unit
+        vectors a_j, b_j
+      lean: "E36.atomicNorm"
+      module: "E36.MainMore"
+      status: "proved"
+    - source: >-
+        The unit ball of the atomic norm is the convex hull of the normalized product vectors (p. 2,
+        and the proof of Lemma 1)
+      lean: "E36.unitBall"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Both the vector form and the coefficient-matrix form, with real convex hulls.
+    - source: >-
+        Eq. (pureLN): E_LN(|ψ⟩⟨ψ|) = 2 log ‖M_ψ‖_{S₁} for normalized ψ
+      lean: "E36.pureLN"
+      module: "E36.MainMore"
+      status: "proved"
+    - source: >-
+        Eq. (kappa) and Appendix B: κ₁(U) is a finite-dimensional maximum, attained with d_{A'} =
+        d_A and d_{B'} = d_B
+      lean: "E36.kappaMaximum"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        For every linear U; also that each induced nuclear norm with positive ancilla dimensions is
+        a maximum.
+    - source: >-
+        1 ≤ κ₁(U) ≤ min(d_A, d_B) for unitary U (p. 2)
+      lean: "E36.kappaBounds"
+      module: "E36.MainMore"
+      status: "proved"
+    - source: >-
+        Theorem 2, Eq. (main): E(U) = E_Sep(U) = 2 log κ₁(U) for every finite-dimensional bipartite
+        unitary
+      lean: "E36.capacityValue"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Also that both suprema are attained maxima.
+    - source: >-
+        Eq. (Qextension): Q_{K,L} = Q_{U,V} ⊗ id_{A'B'}
+      lean: "E36.qExtension"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        For all linear U, V and all ancilla dimensions, with the tensor factors regrouped.
+    - source: >-
+        After Eq. (stmap): the supremum defining the diamond norm is unchanged if the reference is
+        split into two local ancillas
+      lean: "E36.splitReference"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        For every linear map Φ, as equalities of the sets of quotients and of the suprema.
+    - source: >-
+        Eq. (rankone): ‖Γ_Y(|x⟩⟨y|)‖_{S₁} = ‖M_x‖_{S₁} ‖M_y‖_{S₁}
+      lean: "E36.rankOne"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        For all vectors x, y, zero included.
+    - source: >-
+        Theorem 1: ‖Q_{U,V}‖◇ = κ₁(U) κ₁(V) for all linear U, V, attained on a rank-one product
+        operator of unit trace norm with d_{A'} = d_A, d_{B'} = d_B, and on a pure product state
+        when U = V
+      lean: "E36.factorization"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Also that the suprema defining the diamond norm are over sets bounded above.
+    - source: >-
+        Theorem 2, Eq. (diamond): ‖Γ_B ∘ Ad_U ∘ Γ_B‖◇ = κ₁(U)² for unitary U, and E_Sep(U) is its
+        logarithm
+      lean: "E36.diamondIdentity"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Also that the suprema defining the diamond norm are over sets bounded above.
+    - source: >-
+        Theorem 2: both capacities and the diamond norm admit pure product optimizers with d_{A'} =
+        d_A and d_{B'} = d_B
+      lean: "E36.attainment"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        The same pure product input attains κ₁(U), both capacities, and, through its partial
+        transpose, the diamond norm.
+    - source: >-
+        Discussion: Campbell's stabilized dual bound is tight
+      lean: "E36.campbellTight"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        campbellDualBound follows Campbell's Theorem 1, Eq. (14), for the logarithmic negativity, as
+        its docstring says; the paper does not define the bound.
+    - source: >-
+        Discussion: resource independence at every fixed pair of ancillary dimensions d_{A'} ≥ d_A,
+        d_{B'} ≥ d_B
+      lean: "E36.fixedAncillas"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Both maxima at these dimensions equal 2 log₂ κ₁(U).
+    - source: >-
+        p. 2 and Discussion: 2 log ‖L_K‖₁ is the maximal pure-state gain for fixed ancillary
+        dimensions, attained on a product vector
+      lean: "E36.pureFixedAncillas"
+      module: "E36.MainMore"
+      status: "proved"
+    - source: >-
+        Discussion: pure-state resource independence at every fixed choice of ancillary dimensions
+      lean: "E36.pureResourceIndependence"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        At all d_{A'}, d_{B'} ≥ 1, the largest value over all separable inputs and the largest
+        pure-input net gain are both 2 log₂ ‖L_K‖₁. Mixed-state resource independence below d_A or
+        d_B is outside the paper's results.
+    - source: >-
+        Appendix C, Eq. (sdp): the diamond-norm semidefinite program for Γ_B ∘ Ad_U ∘ Γ_B has value
+        κ₁(U)², and the common capacity is its base-two logarithm
+      lean: "E36.sdpCharacterization"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Also that the objective is real at feasible points and that the maximum is attained.
+    - source: >-
+        Eq. (rankbound): 0 ≤ E(U) ≤ log r(U) ≤ 2 log min(d_A, d_B)
+      lean: "E36.rankBound"
+      module: "E36.MainMore"
+      status: "proved"
+    - source: >-
+        Discussion: κ₁(U ⊗ V) = κ₁(U) κ₁(V)
+      lean: "E36.kappaMultiplicative"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        For all linear U, V, with the local systems grouped.
+    - source: >-
+        Eq. (add): E(U ⊗ V) = E(U) + E(V), and the same for E_Sep
+      lean: "E36.additivity"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Also that both capacities of U ⊗ V are attained maxima.
+    - source: >-
+        Discussion: κ₁(UV) ≤ κ₁(U) κ₁(V)
+      lean: "E36.kappaSubmultiplicative"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        For all linear U, V on the same space.
+    - source: >-
+        Discussion: E(UV) ≤ E(U) + E(V) for composable gates, and the same for E_Sep
+      lean: "E36.subadditivity"
+      module: "E36.MainMore"
+      status: "proved"
+    - source: >-
+        p. 1: logarithmic negativity is invariant under local unitaries
+      lean: "E36.localUnitaryInvariance"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        For the trace norm of the partial transpose of every matrix.
+    - source: >-
+        Appendix A: local isometries preserve the pure-state logarithmic negativity
+      lean: "E36.localIsometryInvariance"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        Also the nuclear norm of the coefficient matrix, for every vector.
+    - source: >-
+        Appendix A: the result is independent of the local basis used for partial transposition
+      lean: "E36.basisIndependence"
+      module: "E36.MainMore"
+      status: "proved"
+    - source: >-
+        The transpose convention: ‖ρ^{Γ_A}‖₁ = ‖ρ^{Γ_B}‖₁
+      lean: "E36.transposeConvention"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        A bridge between conventions rather than a claim of the paper.
+    - source: >-
+        p. 1: ‖Z‖_{S₁} = Tr √(Z†Z)
+      lean: "E36.traceNormCFC"
+      module: "E36.MainMore"
+      status: "proved"
+      note: >-
+        With Mathlib's CFC.sqrt in the Loewner order; the real part of the trace.
 
 acknowledgements: >-
   Lean 4 and Mathlib. The problem statement follows entry E36 of the catalogue Open Problems in

@@ -1,0 +1,60 @@
+# Strict build of this repository's Lean sources (version 2) with Lean 4.37.1 against Mathlib
+# v4.37.1 (commit 58f6e1ab), 25 December 2026, from the clean-room run recorded in replay.txt.
+# Each module was compiled on its own by plain `lean -j1 -DautoImplicit=false
+# -DwarningAsError=true`, after the modules it imports (up to three at a time), with the modules
+# compiled before it importable; the lines below are in the order in which the compilations
+# finished. Challenge.lean, which states the 29 theorems with `sorry` on purpose and imports only
+# Mathlib, was compiled without -DwarningAsError. These are the flags of step 1 of lean/build.sh;
+# the run went through the campaign's clean-room script, not through build.sh itself. Every
+# message Lean printed is shown; the other 20 modules printed nothing. Times are wall-clock
+# seconds, including waits for a free slot on a shared machine.
+Challenge.lean:652:8: warning: declaration uses `sorry`
+Challenge.lean:662:8: warning: declaration uses `sorry`
+Challenge.lean:667:8: warning: declaration uses `sorry`
+Challenge.lean:671:8: warning: declaration uses `sorry`
+Challenge.lean:675:8: warning: declaration uses `sorry`
+Challenge.lean:680:8: warning: declaration uses `sorry`
+Challenge.lean:684:8: warning: declaration uses `sorry`
+Challenge.lean:688:8: warning: declaration uses `sorry`
+Challenge.lean:692:8: warning: declaration uses `sorry`
+Challenge.lean:697:8: warning: declaration uses `sorry`
+Challenge.lean:701:8: warning: declaration uses `sorry`
+Challenge.lean:705:8: warning: declaration uses `sorry`
+Challenge.lean:710:8: warning: declaration uses `sorry`
+Challenge.lean:715:8: warning: declaration uses `sorry`
+Challenge.lean:719:8: warning: declaration uses `sorry`
+Challenge.lean:724:8: warning: declaration uses `sorry`
+Challenge.lean:729:8: warning: declaration uses `sorry`
+Challenge.lean:733:8: warning: declaration uses `sorry`
+Challenge.lean:738:8: warning: declaration uses `sorry`
+Challenge.lean:742:8: warning: declaration uses `sorry`
+Challenge.lean:746:8: warning: declaration uses `sorry`
+Challenge.lean:750:8: warning: declaration uses `sorry`
+Challenge.lean:754:8: warning: declaration uses `sorry`
+Challenge.lean:758:8: warning: declaration uses `sorry`
+Challenge.lean:762:8: warning: declaration uses `sorry`
+Challenge.lean:766:8: warning: declaration uses `sorry`
+Challenge.lean:770:8: warning: declaration uses `sorry`
+Challenge.lean:774:8: warning: declaration uses `sorry`
+Challenge.lean:778:8: warning: declaration uses `sorry`
+Challenge: ok (18 s)
+E36.Defs: ok (20 s)
+E36.DefsMore: ok (11 s)
+E36.TraceNormAux: ok (15 s)
+E36.TraceNorm: ok (26 s)
+E36.Pure: ok (19 s)
+E36.Crossed: ok (14 s)
+E36.Main: ok (16 s)
+E36.MoreAnalysis: ok (15 s)
+E36.MoreLemma1: ok (9 s)
+E36.MoreKappa: ok (11 s)
+E36.MoreBridge: ok (31 s)
+E36.MoreCapacity: ok (14 s)
+E36.MoreDiamond: ok (20 s)
+E36.MoreCor: ok (23 s)
+E36.MoreBall: ok (25 s)
+E36.MoreSDPAux: ok (18 s)
+E36.MoreSplit: ok (15 s)
+E36.MoreSDP: ok (11 s)
+E36.MainMore: ok (7 s)
+Solution: ok (7 s)

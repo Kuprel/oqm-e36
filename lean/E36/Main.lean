@@ -12,8 +12,9 @@ route. The paper writes `Γ(U Γ(Z) V†)` as `U ⊗ V̄` acting on two copies a
 second, complex-conjugated copy of the gate handles the factor `K†` on the right. Here the bound
 for multiplication by `K` on the left is proved once, and taking adjoints gives it for `K†` on the
 right (`ProductBound.traceNorm_mul_conjTranspose_le`). The theorem is the equality of the two
-capacities; it does not state the paper's formula `2 log₂ κ₁(U)` for their common value, or its
-attainment on a product input, which the paper also proves.
+capacities. The paper's formula `2 log₂ κ₁(U)` for their common value and its attainment on a
+product input are proved in version 2 of this package (`E36.capacityValue` and `E36.attainment` in
+`E36/MainMore.lean`), with the paper's other results.
 
 * `E36.Pure`: if `κ` bounds `‖M‖₁` for the coefficient matrices `M` of all vectors `(U ⊗ 1)(a ⊗ b)`
   with unit vectors `a`, `b`, then `U ⊗ 1` raises the trace norm of any coefficient matrix by at
