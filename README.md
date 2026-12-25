@@ -2,9 +2,10 @@
 
 **Status: proved in Lean 4.37.1 with Mathlib v4.37.1, with Lean's module system.** The theorem
 `E36.resourceIndependence` states Campbell's conjecture of resource independence, entry E36 of the
-Open Quantum Problems catalogue, for every bipartite unitary of every finite dimension, and proves
-it. The package has six modules and about 1,170 lines, with no added axiom, no `native_decide` and
-no `sorry` outside the statement file [Challenge.lean](lean/Challenge.lean). `#print axioms`
+Open Quantum Problems catalogue, for every bipartite unitary of every positive finite dimension,
+and proves it. The package has six modules under `lean/E36`, about 1,170 lines, besides
+Challenge.lean (100 lines) and Solution.lean (12 lines). It has no added axiom, no `native_decide`
+and no `sorry` outside the statement file [Challenge.lean](lean/Challenge.lean). `#print axioms`
 reports only `propext`, `Classical.choice` and `Quot.sound` for the theorem and for eight of its
 lemmas ([output/axioms.txt](output/axioms.txt)).
 
@@ -14,7 +15,9 @@ Entanglement Cannot Enhance Logarithmic-Negativity Generation" (arXiv:2612.17726
 repository adds is a machine-checked proof of the equality of the two capacities, which is the
 catalogue's question. It does not formalize the rest of their Theorem 2 (see
 [Scope and caveats](#scope-and-caveats)). The catalogue entry, reviewed on 14 December 2026, lists
-the statement for unitaries as not formalized in Lean; we did not search further.
+the statement for unitaries as not formalized in Lean, and a search of the Palomar Registry on 24
+December 2026 found no entry on this problem or on the logarithmic negativity. No wider search was
+made, so whether another formalization exists is unknown.
 
 ## The question
 
@@ -36,12 +39,36 @@ singular values. In Campbell's terms, U has two entangling capacities:
 A separable input has logarithmic negativity 0, so E^D_LN(U) ≥ E_LN(U). The capacity is called
 *resource independent* when equality holds: entanglement already present in the input cannot raise
 the net gain. As the catalogue entry and the paper recall, this fails for the entropy of
-entanglement, already for two-qubit gates. Campbell ("Optimal entangling capacity of dynamical
-processes", Phys. Rev. A 82, 042314 (2010), arXiv:1007.1445) proved resource independence of the
-log-negativity capacity for two-qubit gates and, in Section VII, conjectured it for all unitaries.
-The Open Quantum Problems catalogue lists the conjecture as entry
+entanglement, already for two-qubit gates.
+
+The question belongs to the study of entangling capacities, the largest amount of entanglement one
+use of a gate can create. For two-qubit gates these were studied by Kraus and Cirac (Phys. Rev. A
+63, 062309 (2001)), with product inputs, and by Leifer, Henderson and Linden (Phys. Rev. A 67,
+012306 (2003)), who found that prior entanglement can raise the capacity. Campbell ("Optimal
+entangling capacity of dynamical processes", Phys. Rev. A 82, 042314 (2010), arXiv:1007.1445v2)
+defined the two capacities used here for a channel acting on systems with local ancillas (his
+Fig. 1): Eq. (1) takes the supremum over separable density matrices, Eq. (2) the supremum of the
+net gain over all density matrices, and Eqs. (4) and (5), with his rescaling log₂(1 + 2E_N), give
+E_LN = log₂ ‖ρ^Γ‖₁ with Γ the partial transpose on Bob's side. The Lean definitions are these, for
+the channel ρ ↦ KρK†. Campbell proved resource independence of the log-negativity capacity for the
+unitaries he calls basic, those with an operator Schmidt decomposition whose factors are
+proportional to unitaries, which include all two-qubit gates (Theorem 3). He proved upper bounds on
+the capacities of general channels (Theorems 1 and 2); the first makes the capacity based on the
+logarithmic robustness resource independent for every channel (Corollary 1). In Section VII, after
+finding no violation among 50 two-qutrit unitaries drawn from the Haar measure, he conjectured
+E^D_LN(U) = E_LN(U) for all unitaries, and his conclusion calls settling the conjecture "an
+especially interesting open problem". The extension from unitaries to all channels, which Section
+VII also raises, is false: the catalogue entry cites a counterexample built from a two-qutrit
+measure-and-prepare channel and formalized in Lean in the trureturing repository
+([pull request #17656](https://github.com/the-omega-institute/trureturing/pull/17656)). That is a
+different statement, which we did not inspect, and nothing from it is used here.
+
+The Open Quantum Problems catalogue lists the conjecture for unitaries as entry
 [E36](https://openquantumproblems.com/p/E36), "claimed solved" by the paper of Brambilla and
-Perinotti, which is not peer reviewed.
+Perinotti, a preprint of 10 December 2026 that is not peer reviewed and mentions no formalization.
+This repository checks the whole conjecture by machine, from definitions that fit in a 100-line
+file; its intended readers are researchers on entanglement measures and on the entangling
+capacities of gates and channels.
 
 ## The result
 
@@ -91,7 +118,7 @@ index set of the tensor product of the spaces with bases `A` and `A'`.
 
 ## Scope and caveats
 
-These points come from the statement review and the audit described under
+These points come mostly from the statement review and the audit described under
 [How this was made](#how-this-was-made).
 
 1. **Only the equality is proved.** The theorem is the equality E^D_LN(U) = E_LN(U), with parts 1
@@ -114,10 +141,12 @@ These points come from the statement review and the audit described under
    taken in that basis, as in the paper, which fixes a basis of B tensored with a basis of B'. The
    trace norm of the partial transpose does not depend on the choice of local bases; this standard
    fact is not proved here, and the proof does not need it.
-5. **The trace norm** is defined in the package, as the sum of the square roots of the eigenvalues
-   of Mᴴ M, rather than taken from a norm in Mathlib. The audit proved, in a scratch file outside
-   this repository, that it equals the real part of the trace of Mathlib's square root
-   `CFC.sqrt (Mᴴ * M)`. The properties the proof uses (duality with contractions, the triangle
+5. **The trace norm.** Mathlib v4.37.1 has no trace norm (Schatten 1-norm) of matrices: a search
+   of its source for `traceNorm`, "trace norm", "Schatten" and "nuclear" finds nothing. The package
+   therefore defines it, as the sum of the square roots of the eigenvalues of Mᴴ M. The audit
+   proved, in a scratch file outside this repository, that it equals the real part of the trace of
+   Mathlib's square root `CFC.sqrt (Mᴴ * M)`; that file is not published, so this cannot be checked
+   from the repository. The properties the proof uses (duality with contractions, the triangle
    inequality, invariance under relabelling and adjoints, the values on rank-one matrices and
    Kronecker products, the Schmidt form) are proved in [TraceNorm.lean](lean/E36/TraceNorm.lean).
 6. **Order on ℂ.** `open scoped ComplexOrder` turns on Mathlib's standard partial order on ℂ
@@ -194,8 +223,11 @@ under unitaries, adjoints, transposes and relabelling of rows and columns, the v
 matrices (‖u vᵀ‖₁ = ‖u‖ ‖v‖) and on Kronecker products (multiplicativity), and the Schmidt form
 (`exists_schmidt`). For Hermitian H, ‖H‖₁ = Σ |λᵢ|, so a positive semidefinite matrix has trace
 norm equal to its trace (`traceNorm_posSemidef`). These two modules were written for OQM problem
-E32 and are shared with it; their variational formula for the negative part (`exists_effect`,
-`neg_le_effect`) is not used here.
+E32 and copied here with the namespace changed: the E32 package,
+[Kuprel/oqm-e32](https://github.com/Kuprel/oqm-e32), prepared for a separate Palomar submission, for a
+different theorem, contains the same two files with the same statements and proofs, and its
+definition of `traceNorm` is the same as here. Their variational formula for the negative part
+(`exists_effect`, `neg_le_effect`) is not used here.
 
 ### Compared with the paper
 
@@ -286,9 +318,12 @@ eight modules, Challenge and Solution included, in the kernel with the leancheck
 and printed the full elaborated type and value of the 15 package constants reached from the
 theorem, once with Challenge imported and once with Solution imported; the two printouts agree up
 to the names of hygienic binders. All of this passed. Both comparisons are weaker checks than
-Comparator's, and `lake build`, `lake comparator` and build.sh itself have not been run on this
-version. The Lean 4.33.0 version of the same proof passed a clean strict build, the axiom check
-and a leanchecker replay of every module in the audit; the port to Lean 4.37.1 is described next.
+Comparator's. A reviewing agent session later ran build.sh itself on a byte-identical copy of
+these Lean files, and it passed. `lake build` and `lake comparator` had not been run on this
+version when it was committed; Palomar's mechanical verification runs Comparator on it. The
+documentation was revised after these checks; no `.lean` file was changed. The Lean 4.33.0 version
+of the same proof passed a clean strict build, the axiom check and a leanchecker replay of every
+module in the audit; the port to Lean 4.37.1 is described next.
 
 ## Port from Lean 4.33.0
 
@@ -320,19 +355,28 @@ the paper and found it faithful, with the scope noted in caveat 1. Another agent
 then wrote Pure.lean, Crossed.lean and Main.lean against the fixed statement. The trace-norm modules
 were written for OQM problem E32: a first agent run (Opus 5.6) drafted the whole proof, and a second
 run (Opus 5.5) corrected the proofs that did not compile, split it into two files and added
-docstrings. They were copied here with the namespace changed; the plan for E36 had fixed the
-interface of TraceNorm.lean in advance (24 theorems and the definition `IsContraction`), and after
-the copy the signatures of these 25 declarations were compared, as text, with the planned
-interface, and none had changed. Another separate session (Opus 5.6) audited the finished Lean
-4.33.0 proof: a clean strict build, the axiom check, a leanchecker replay of every module, and a
-comparison of every definition with the catalogue entry and the paper. In scratch files outside
-this repository, the audit also proved that both capacities are 0 for the identity, 2 log₂ d for
-the swap of two d-level systems and log₂ d for the controlled shift (1 for CNOT), and that for CNOT
+docstrings. Before any of these proofs was written, the coordinating session had fixed the
+interface of TraceNorm.lean, for E32 and E36 alike: the definition `IsContraction` and 24
+theorems, which are 24 of the 40 theorems of the finished TraceNorm.lean. Pure.lean, Crossed.lean
+and Main.lean were written against that interface; the finished trace-norm modules were then
+copied here with the namespace changed, the signatures of these 25 declarations were compared, as
+text, with the planned interface, and none had changed. Another separate session (Opus 5.6)
+audited the finished Lean 4.33.0 proof: a clean strict build, the axiom check, a leanchecker
+replay of every module, and a comparison of every definition with the catalogue entry and the
+paper. In scratch files outside
+this repository, which are not published and so cannot be checked from it, the audit also proved
+that both capacities are 0 for the identity, 2 log₂ d for the swap of two d-level systems and
+log₂ d for the controlled shift Σₖ |k⟩⟨k| ⊗ Xᵏ on two d-level systems (1 for CNOT; this is not the
+generalized controlled-NOT U_d of Campbell's Section VIII, whose capacity is 1), and that for CNOT
 a Bell-state input has net gain −1, which no separable input has, so the two sets of values differ.
 Agent sessions running Opus 5.5, the model the coordinating session had changed to after the plan
 was written, then ported the proof to Lean 4.37.1 and the module system and wrote this README and
 the metadata; the port changed no statement, and a separate session (Opus 5.5) checked it, as
-described under "What has been run". No human expert has reviewed the statement, the proofs or this
+described under "What has been run". After rehearsals of Palomar's editorial review, an agent
+session (Opus 5.5) revised this README and the metadata, changing no `.lean` file; it read
+Campbell's paper (arXiv:1007.1445v2), which the earlier sessions had known only through the
+catalogue entry and Brambilla and Perinotti, and found that its Eqs. (1), (2), (4) and (5) agree
+with the Lean definitions. No human expert has reviewed the statement, the proofs or this
 documentation.
 
 ## Credits
@@ -342,7 +386,8 @@ documentation.
   arXiv:2612.17726v1 (10 December 2026), Theorems 1 and 2.
 * The question, resource independence of the log-negativity capacity for all unitaries, is
   Campbell's conjecture: Earl T. Campbell, "Optimal entangling capacity of dynamical processes",
-  Phys. Rev. A 82, 042314 (2010), arXiv:1007.1445.
+  Phys. Rev. A 82, 042314 (2010), arXiv:1007.1445v2, Section VII; the definitions of the two
+  capacities are his Eqs. (1), (2), (4) and (5).
 * The logarithmic negativity is due to G. Vidal and R. F. Werner, "Computable measure of
   entanglement", Phys. Rev. A 65, 032314 (2002).
 * The problem statement follows entry E36 of the catalogue Open Problems in Quantum Mechanics for
@@ -350,7 +395,9 @@ documentation.
   Lean definitions transcribe it.
 * The trace-norm modules [TraceNorm.lean](lean/E36/TraceNorm.lean) and
   [TraceNormAux.lean](lean/E36/TraceNormAux.lean) were written in the same campaign for OQM
-  problem E32 and are shared with it.
+  problem E32 and are shared, with the namespace changed, with its formalization
+  [Kuprel/oqm-e32](https://github.com/Kuprel/oqm-e32), which is prepared for a separate Palomar submission;
+  the two theorems are different statements.
 * The proof is built on Lean 4 and Mathlib.
 
 ## License

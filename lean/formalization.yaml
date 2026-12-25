@@ -8,19 +8,21 @@ project:
     capacity of a bipartite unitary measured by the logarithmic negativity
     E_LN(ρ) = log₂ ‖ρ^Γ‖₁, where Γ is the partial transpose on Bob's side. For a unitary U on
     C^dA ⊗ C^dB and local ancillas A', B' of any finite dimensions, let K = U ⊗ I. The capacity
-    from separable inputs, E_LN(U), is the supremum of E_LN(KσK†) over the separable states σ of
-    AA' : BB'; the capacity assisted by prior entanglement, E^D_LN(U), is the supremum of the net
-    gain E_LN(KρK†) − E_LN(ρ) over all density operators ρ. The formalization proves
-    E^D_LN(U) = E_LN(U) for every bipartite unitary of every finite dimension, together with the
-    fact that both suprema are taken over nonempty sets that are bounded above. This answers in the
+    from separable inputs, E_LN(U), is the supremum of E_LN(KσK†) over all finite ancilla
+    dimensions and all separable states σ of AA' : BB'; the capacity assisted by prior
+    entanglement, E^D_LN(U), is the supremum of the net gain E_LN(KρK†) − E_LN(ρ) over all finite
+    ancilla dimensions and all density operators ρ. The formalization proves E^D_LN(U) = E_LN(U)
+    for every bipartite unitary of every positive finite dimension, together with the fact that
+    both suprema are taken over nonempty sets that are bounded above. This answers in the
     affirmative the question of entry E36 of the Open Quantum Problems catalogue, as Brambilla and
-    Perinotti (2026) claimed. The Lean proof follows their argument in a simplified form: a bound
+    Perinotti (2026) claimed in a preprint that has not been peer reviewed. The Lean proof follows their argument in a simplified form: a bound
     on the outputs of product vectors extends to all vectors through the Schmidt decomposition,
     and a regrouping of indices across a crossed cut turns multiplication by K under the partial
     transpose into the action of the gate, with larger ancillas, on the coefficient matrix of a
     vector; adjoints take the place of the paper's second, complex-conjugated copy of the gate.
     The paper's formula 2 log₂ κ₁(U) for the common value, its attainment on a pure product input
-    and its diamond-norm identity are not formalized.
+    and its diamond-norm identity are not formalized. The theorem says nothing about fixed ancilla
+    dimensions or general channels.
   authors:
     - "Brett Kuprel"
   license: "Apache-2.0"
@@ -59,7 +61,7 @@ sources:
       paper's second, complex-conjugated copy of the gate; any bound on product inputs takes the
       place of the stabilized distortion κ₁(U); finiteness of the suprema comes from the sum of
       the moduli of the entries of U instead of κ₁(U) ≤ min(dA, dB). The inequality
-      ‖(KρK†)^Γ‖₁ ≤ κ² ‖ρ^Γ‖₁ is proved for every matrix ρ and every bound κ on product inputs;
+      ‖(KρK†)^Γ‖₁ ≤ κ² ‖ρ^Γ‖₁ is proved for every matrix ρ and every nonnegative bound κ on product inputs;
       with κ = κ₁(U) it is the case V = U of the inequality in the proof of Theorem 1. Not
       formalized: the value 2 log₂ κ₁(U) of the capacities, their attainment on a pure product
       input with dA' = dA and dB' = dB, the diamond-norm identity, the factorization of Theorem 1,
@@ -70,19 +72,26 @@ sources:
       - "Earl T. Campbell"
     id: "arXiv:1007.1445"
     type: "paper"
-    location: "Phys. Rev. A 82, 042314 (2010), doi:10.1103/PhysRevA.82.042314, Section VII"
+    location: "Phys. Rev. A 82, 042314 (2010), doi:10.1103/PhysRevA.82.042314; arXiv:1007.1445v2, Eqs. (1), (2), (4), (5), Theorem 3, Section VII"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      As summarized by the catalogue entry and by Brambilla and Perinotti (this paper itself was
-      not consulted for this record): Campbell compares the entangling capacity from separable
-      inputs with the capacity assisted by prior entanglement, calls a capacity resource independent
-      when prior entanglement cannot raise it, proves that the log-negativity capacity is resource
-      independent for two-qubit gates (more generally, for unitaries whose operator Schmidt factors
-      are proportional to unitaries; Theorem 3), and in Section VII conjectures resource
-      independence for all unitaries. The Lean theorem is that conjecture. Recorded as background,
-      not formalizes, because this source poses the question and does not prove the recorded
-      result; none of its proofs is used.
+      Campbell defines, for a channel Λ and local ancillas H_a' ⊗ H_b' (Fig. 1), the capacity from
+      separable inputs E(Λ) = sup{E(Λ(σ)) | σ separable} (Eq. (1)) and the capacity assisted by
+      prior entanglement E^D(Λ) = sup{E(Λ(σ)) − E(σ) | σ a density matrix} (Eq. (2)). With
+      E_N(ρ) = (‖ρ^Γ‖ − 1)/2, Γ the partial transpose over B and ‖·‖ the trace norm tr √(A†A)
+      (Eqs. (4), (5)), his logarithmic variant log₂(1 + 2E_N(ρ)) equals log₂ ‖ρ^Γ‖ for states. He
+      calls a capacity resource independent when the two agree; proves it for the log-negativity
+      capacity of basic unitaries, those with an operator Schmidt decomposition whose factors are
+      proportional to unitaries, which include all two-qubit gates (Theorem 3); and proves it for
+      the log-robustness capacity of every channel (Corollary 1). In Section VII, on numerical
+      evidence from 50 Haar-random two-qutrit unitaries, he conjectures E^D_LN(U) = E_LN(U) for all
+      unitaries (the abstract says all two-qudit unitaries), and his conclusion calls settling it
+      an especially interesting open problem. The Lean definitions are Eqs. (1), (2), (4) and (5)
+      with Λ(ρ) = KρK†, and the Lean theorem is that conjecture for all positive local dimensions
+      dA, dB. The paper was read (arXiv v2) while the documents were revised, after the Lean files
+      were final. Recorded as background, not formalizes, because this source poses the question
+      and does not prove the recorded result; none of its proofs is used.
   - title: "Computable measure of entanglement"
     authors:
       - "Guifré Vidal"
@@ -122,6 +131,16 @@ related_formalizations:
       Lean a counterexample to the extension of resource independence from unitaries to general
       channels, built from a two-qutrit measure-and-prepare channel. That is a different statement,
       and nothing from it is used here.
+  - id: "https://github.com/Kuprel/oqm-e32"
+    relationship: "other"
+    note: >-
+      The formalization of Open Quantum Problems entry E32 (monogamy of the squared negativity),
+      from the same campaign and the same author, prepared for a separate Palomar submission. Its trace-norm
+      modules E32/TraceNormAux.lean and E32/TraceNorm.lean were written for it and copied here as
+      E36/TraceNormAux.lean and E36/TraceNorm.lean with only the namespace changed; the two copies
+      have the same statements and proofs. They are used only by the proof, not by Challenge.lean.
+      The definition traceNorm in E36/Defs.lean and Challenge.lean has the same text as in
+      E32/Defs.lean. The E32 theorem is a different statement, and nothing else is shared.
 
 status:
   scope: >-
@@ -161,7 +180,8 @@ automation:
         Claude Code (Anthropic) wrote the Lean statement, a proof plan based on the paper, the Lean
         proof, the port from Lean 4.33.0 to Lean 4.37.1 with the module system, the README and this
         metadata, under the direction of Brett Kuprel, in December 2026. A coordinating session
-        wrote the statement, the interface of the trace-norm module and the plan; separate agent
+        wrote the statement, the interface of the trace-norm module (fixed in advance for the E32
+        and E36 proofs alike: the definition IsContraction and 24 theorems) and the plan; separate agent
         sessions reviewed the statement before the proof was written, wrote the proof against the
         fixed statement, audited the finished proof, did the port, wrote the documents and checked
         the port. Two models took part, Claude Opus 5.6 (claude-opus-5-6) and Claude Opus 5.5
@@ -173,12 +193,14 @@ automation:
         4.33.0 proof. claude-opus-5-5, which ran the coordinating session after the plan was
         written, completed the trace-norm proof from that draft (it corrected the proofs that did
         not compile, split the file into TraceNorm.lean and TraceNormAux.lean and added
-        docstrings); did the port; wrote the README and this metadata; and checked the port. Lean
+        docstrings); did the port; wrote the README and this metadata; checked the port; and, in a
+        later session after rehearsals of Palomar's review, revised the README and this metadata
+        without changing any .lean file, reading Campbell's paper for the first time. Lean
         ran as plain lean (without lake) against a prebuilt Mathlib, with warnings as errors,
         #print axioms and a leanchecker replay of every module, for the Lean 4.33.0 version and
         again for the Lean 4.37.1 version.
       cost:
-        wall_time: "not tracked; file times show about two hours of agent work on 24 December 2026, from the creation of the Lean package to this documentation, not counting any earlier drafting of the statement"
+        wall_time: "not tracked; file times show roughly three hours of agent work on 24 December 2026, from the statement file E36/Defs.lean (13:10) to the first complete README and metadata (15:55), including the trace-norm modules shared with E32; later revisions of the documents are not counted"
         spend_usd: "not tracked"
         hardware: "a local Linux workstation for the Lean builds; the models ran on Anthropic's servers"
       prompting_notes: >-
@@ -193,8 +215,11 @@ automation:
     the roles given under tool_setup), wrote the statement, every proof and every document. Brett
     Kuprel directed the work and is the human author and maintainer. The mathematics is credited to
     Brambilla and Perinotti and the question to Campbell. The trace-norm modules E36/TraceNorm.lean
-    and E36/TraceNormAux.lean were written in the same campaign for OQM problem E32 and are shared
-    with it. No human expert has reviewed the statement, the proofs or the documents.
+    and E36/TraceNormAux.lean were written in the same campaign for OQM problem E32 and are shared,
+    with the namespace changed, with its formalization at https://github.com/Kuprel/oqm-e32, which
+    is prepared for a separate Palomar submission; the two theorems are different statements. No human expert
+    has reviewed the statement, the proofs or the documents. The fuller account is README.md,
+    section "How this was made".
 
 fidelity:
   divergences: >-
@@ -222,10 +247,13 @@ review:
     and not the rest of Theorem 2. After the proof, another separate session (claude-opus-5-6)
     audited the Lean 4.33.0 version: a clean strict build, the axiom check, a leanchecker replay of
     every package module, and a comparison of each definition with the entry and the paper. In
-    scratch files outside this repository, that
-    audit also proved that both capacities are 0 for the identity, 2 log₂ d for the swap of two
-    d-level systems and log₂ d for the controlled shift (1 for CNOT), and that for CNOT a Bell-state
-    input gives the net gain −1, which no separable input gives. The port to Lean 4.37.1 changed no
+    scratch files outside this repository, which are not published and so cannot be checked from
+    it, that audit also proved that both capacities are 0 for the identity, 2 log₂ d for the swap
+    of two d-level systems and log₂ d for the controlled shift Σₖ |k⟩⟨k| ⊗ Xᵏ on two d-level
+    systems (1 for CNOT; this is not the generalized controlled-NOT U_d of Campbell's Section VIII,
+    whose capacity is 1), and that for CNOT a Bell-state input gives the net gain −1, which no
+    separable input gives. It also proved there that traceNorm M equals the real part of the trace
+    of Mathlib's CFC.sqrt (Mᴴ * M); Mathlib v4.37.1 has no trace norm of its own. The port to Lean 4.37.1 changed no
     statement; it was checked by strict builds, the axiom check and a comparison of Lean's
     structural hashes of the type and value of every package constant reached from the statement
     of the theorem, computed once with Challenge imported and once with Solution imported. A
@@ -234,14 +262,19 @@ review:
     modules (Challenge and Solution included) with Lean 4.37.1, and a comparison of the full
     elaborated types and values of the 15 package constants reached from the theorem, printed once
     with Challenge imported and once with Solution imported, which agree up to the names of
-    hygienic binders. All passed. lake build and lake comparator have not been run.
+    hygienic binders. All passed. A reviewing agent session later ran lean/build.sh on a
+    byte-identical copy of the Lean files, and it passed. lake build and lake comparator had not
+    been run when this commit was made; Palomar's mechanical verification runs Comparator on it.
+    The documents were then revised by an agent session (claude-opus-5-5), which changed no .lean
+    file and compared the definitions with Campbell's paper (arXiv:1007.1445v2, Eqs. (1), (2), (4)
+    and (5)), finding them in agreement.
 
 alignment:
   namespace: "E36"
   statements:
     - source: >-
         Campbell's conjecture of resource independence (OQM E36): E^D_LN(U) = E_LN(U) for every
-        bipartite unitary U of every finite dimension; the first equality of Theorem 2 of Brambilla
+        bipartite unitary U of every positive finite dimension; the first equality of Theorem 2 of Brambilla
         and Perinotti
       lean: "E36.resourceIndependence"
       module: "E36.Main"
@@ -255,4 +288,6 @@ acknowledgements: >-
   Lean 4 and Mathlib. The problem statement follows entry E36 of the catalogue Open Problems in
   Quantum Mechanics for AI Agents (J.-P. Bruneton and contributors, https://openquantumproblems.com/,
   CC BY 4.0), transcribed here into Lean definitions. The trace-norm modules were written in the
-  same campaign for OQM problem E32 and are shared with it.
+  same campaign for OQM problem E32 and are shared, with the namespace changed, with its
+  formalization at https://github.com/Kuprel/oqm-e32, which is prepared for a separate Palomar submission;
+  the two theorems are different statements.
