@@ -1,0 +1,25 @@
+# Lean 4.37.1 with Mathlib v4.37.1 (commit 58f6e1ab), 24 December 2026.
+# Made with the compile tools of the proof campaign, not with lean/build.sh, but with the same lean
+# binary and flags: every module was compiled in dependency order with
+# `lean -j1 -DautoImplicit=false -DwarningAsError=true` (Challenge.lean, which states the theorem
+# with `sorry` on purpose, without -DwarningAsError=true); then lean was run on a file containing
+# `import Solution` and the `#print axioms` commands that build.sh writes. The leanchecker replay
+# of build.sh and `lake comparator` were not part of this run.
+E36.Defs: ok
+E36.TraceNormAux: ok
+E36.TraceNorm: ok
+E36.Pure: ok
+E36.Crossed: ok
+E36.Main: ok
+Challenge.lean:97:8: warning: declaration uses `sorry`
+Challenge: ok
+Solution: ok
+'E36.resourceIndependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.mem_upperBounds_assistedGains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.bddAbove_assistedGains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.separableValues_subset_assistedGains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.ProductBound.traceNorm_conj_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.ProductBound.traceNorm_gate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.productBound_of_mem_upperBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.exists_schmidt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E36.exists_svd' depends on axioms: [propext, Classical.choice, Quot.sound]
